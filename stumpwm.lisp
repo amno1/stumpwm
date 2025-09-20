@@ -224,6 +224,10 @@ further up. "
   (close-log))
 
 (defun stumpwm-internal (display-str)
+  (let ((argv (uiop:command-line-arguments)))
+    (when (find "--stumpwm-version" argv :test #'string-equal)
+        (format t *version*)
+        (sb-ext:quit)))
   (multiple-value-bind (host display screen protocol) (parse-display-string display-str)
     (declare (ignore screen))
     (setf *display* (xlib:open-display host :display display :protocol protocol)
